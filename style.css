@@ -1,0 +1,259 @@
+/* ---------- Tokens: change the look from here ---------- */
+:root {
+  --ink: #141414;       /* main text */
+  --ink-soft: #444444;  /* authors, byline */
+  --ink-faint: #5b5b5b; /* dates, [n] labels */
+  --link: #456989;      /* the grey-blue from the old site */
+  --link-hover: #2f4a63;
+  --paper: #fcfbf8;     /* warm white, pairs with the blue links */
+  --measure: 580px;     /* width of the text column */
+  --serif: "EB Garamond", "Adobe Garamond Pro", Garamond, "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+}
+
+/* ---------- Project name styling (matches the CV) ---------- */
+/* MemComposer: colors from the repo banner, bold small caps */
+.mc {
+  font-weight: 600;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.02em;
+}
+.mc-mem { color: #2a2d6e; }
+.mc-composer { color: #6b6fdb; }
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 104px 24px 96px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.015em;   /* a touch of air between letters */
+}
+
+main {
+  max-width: var(--measure);
+  /* Centered on wide screens; 0.5 = center, smaller numbers sit further left */
+  margin-left: max(0px, calc((100% - var(--measure)) * 0.5));
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--link-hover); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+strong { font-weight: 600; }
+
+/* ---------- Header: photo left, name block right ---------- */
+header {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Name block spans exactly the photo's height:
+   name at the top edge, links on the bottom edge */
+.id {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Square crop centred on the face, no border, barely rounded */
+.profile {
+  display: block;
+  align-self: start;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 52% 38%;
+  border-radius: 2px;
+}
+
+/* Hairline between the header and the bio, 20px from each side (as on Miri's site).
+   Negative margins pull it into main's 56px gap. */
+.rule {
+  margin: -36px 0;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Chinese name: its own line, nearly as large as the English name,
+   set in a heavier Song with wide tracking so the three characters
+   read as a deliberate signature rather than a footnote */
+h1 .zh {
+  display: block;
+  margin-top: 4px;
+  font-family: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.byline {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ---------- Abstract ---------- */
+.abstract p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.abstract p + p { margin-top: 12px; }
+
+/* ---------- Sections ---------- */
+h2 {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* News: date column + text column */
+.news {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px 20px;
+  align-content: start;
+  /* About three items tall; older items scroll inside the box */
+  max-height: 8.6em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 10px 28px 20px;   /* indent the dates; bottom room so the last item clears the fade */
+  /* Soft fade at the bottom edge hints that there is more below */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  /* No visible scrollbar; the fade at the bottom shows there is more */
+  scrollbar-width: none;
+}
+.news::-webkit-scrollbar { display: none; }
+.news:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.news dt { color: var(--ink-faint); white-space: nowrap; }
+.news dd { margin: 0; }
+
+/* Publications: automatic [1], [2], ... labels */
+.pubs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pub;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pubs li {
+  counter-increment: pub;
+  position: relative;
+  padding-left: 44px;
+}
+
+.pubs li::before {
+  content: "[" counter(pub) "]";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ink-faint);
+}
+
+.pubs .title {
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.pubs .authors {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.pubs .me { color: var(--ink); }
+
+.pubs .meta {
+  margin-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-size: 14px;
+}
+
+.pubs .venue {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  body {
+    padding: 48px 20px 64px;
+    font-size: 16px;
+  }
+  main { gap: 44px; }
+  .rule { margin: -24px 0; }
+  /* Photo moves above the name */
+  header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .profile { max-width: 120px; }
+  .id { gap: 12px; }
+  h1 { font-size: 29px; }
+  h1 .zh { font-size: 22px; }
+  .news {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 14px;
+    padding-left: 12px;
+    max-height: 12.8em; /* lines wrap more on phones */
+  }
+  .pubs li { padding-left: 36px; }
+  .pubs .authors,
+  .pubs .meta { font-size: 14px; }
+  /* Comfortable tap targets for the profile links */
+  nav { gap: 0 16px; }
+  nav a { padding: 6px 0; }
+}
+
+/* ---------- Print: the page doubles as a one-page handout ---------- */
+@media print {
+  body { padding: 0; font-size: 11pt; }
+  main { margin-left: 0; max-width: none; gap: 28px; }
+  a { color: inherit; text-decoration: none; }
+  .pubs li { break-inside: avoid; }
+  .news { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+}

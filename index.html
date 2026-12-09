@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yixuan (Mark) Xie 「谢沂烜」</title>
+  <meta name="author" content="Yixuan (Mark) Xie 「谢沂烜」">
+  <meta name="description" content="Personal site of Yixuan Xie (Mark), MSCS student at UIUC advised by Prof. Jiawei Han, working on memory for LLM agents and retrieval-augmented generation.">
+  <link rel="canonical" href="https://makr-xie.github.io/">
+
+  <!-- Link preview when the site is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://makr-xie.github.io/">
+  <meta property="og:title" content="Yixuan (Mark) Xie 「谢沂烜」">
+  <meta property="og:description" content="MSCS student at UIUC advised by Prof. Jiawei Han, working on memory for LLM agents and retrieval-augmented generation.">
+  <meta property="og:image" content="https://makr-xie.github.io/assets/img/profile.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Tab icon: the cat -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Fonts: EB Garamond for Latin; Noto Serif SC subset to just the three name characters -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&text=%E8%B0%A2%E6%B2%82%E7%83%9C&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <!-- Photo on the left, name, contact and links on the right -->
+  <header>
+    <img class="profile" src="assets/img/profile.jpg" width="720" height="596"
+         alt="Mark on a pier at Boston Harbor in winter">
+    <div class="id">
+      <h1>Yixuan (Mark) Xie <span class="zh" lang="zh-Hans">谢沂烜</span></h1>
+      <p class="byline">MSCS student at UIUC</p>
+      <nav aria-label="Profiles">
+        <a href="assets/pdf/cv.pdf">CV</a>
+        <a href="https://scholar.google.com/citations?user=p6RrEXwAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://github.com/Makr-Xie">GitHub</a>
+        <a href="https://www.linkedin.com/in/yixuan-xie-bb999829b/">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <hr class="rule">
+
+    <div class="abstract">
+      <p>
+        <strong>Hi!</strong>
+        I am Mark, an MSCS student at UIUC, advised by Professor
+        <a href="https://hanj.cs.illinois.edu/">Jiawei Han</a>.
+        I did my undergrad here, earning a B.S. in
+        Computer Science and Statistics with Highest Honors.
+      </p>
+      <p>
+        I am currently working on memory for self-improving LLM agents and continual learning.
+        Previously I worked on retrieval-augmented generation (RAG) and search agents.
+      </p>
+    </div>
+
+  <section>
+    <h2>News</h2>
+    <!-- To add news: copy one <dt>/<dd> pair to the top of the list -->
+    <dl class="news" tabindex="0" role="region" aria-label="News, scrollable">
+      <dt>Dec 2026</dt>
+      <dd>New works on On-Policy Distillation: <a href="https://arxiv.org/abs/2610.27450"><strong>Ask to Distill</strong></a> and <a href="https://arxiv.org/abs/2612.00577"><strong>OPSE</strong></a>.</dd>
+
+      <dt>Oct 2026</dt>
+      <dd><a href="https://arxiv.org/abs/2610.21091"><strong>MemComposer</strong></a> submitted to the ARR, Oct. 2026.</dd>
+
+      <dt>Sep 2026</dt>
+      <dd><strong>CaseMem</strong> and <a href="https://arxiv.org/abs/2605.12975"><strong>PyRAG</strong></a> submitted to ICLR 2027.</dd>
+
+      <dt>May 2026</dt>
+      <dd>Started as a summer RA, in collaboration with Amazon.</dd>
+
+      <dt>May 2026</dt>
+      <dd>Graduated from UIUC with a B.S. in CS &amp; Stats; continuing my M.S. in CS with Prof. Jiawei Han.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Selected publications</h2>
+    <!-- To add a paper: copy one <li> block. Numbering [1], [2], ... is automatic.
+         Wrap your own name in <strong class="me">. Delete the venue or links if empty. -->
+    <ol class="pubs">
+
+      <li>
+        <div class="title"><span class="mc"><span class="mc-mem">Mem</span><span class="mc-composer">Composer</span></span>: Learning to Assemble Memories for LLM Agents via Reinforcement Learning</div>
+        <div class="authors"><strong class="me">Yixuan Xie</strong>, Xueqiang Xu, Xinyi Fan, Xinxi Lyu, Tao Feng, Xing Fan, Chenlei Guo, Jie Hao, Shaowen Wang, Jiashuo Sun, and Jiawei Han</div>
+        <div class="meta">
+          <span class="venue">In submission to ARR, Oct. 2026.</span>
+          <a href="https://arxiv.org/abs/2610.21091">arXiv</a>
+          <a href="https://github.com/Makr-Xie/MemComposer">Code</a>
+          <a href="https://huggingface.co/collections/Makrrr/memcomposer">Hugging Face</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="title">CaseMem: Closing the Loop from Agent Outcomes to Memory Reuse</div>
+        <div class="authors">Xinyi Fan, <strong class="me">Yixuan Xie</strong>, Xing Fan, Chenlei Guo, Jie Hao, and Jiawei Han</div>
+        <div class="meta">
+          <span class="venue">In submission to ICLR 2027.</span>
+        </div>
+      </li>
+
+      <li>
+        <div class="title">Zero-Data On-Policy Self-Evolution of Large Language Models</div>
+        <div class="authors">Jiashuo Sun†, Xueqiang Xu†, Hao Zhang, Chengsong Huang, Shaokun Zhang, <strong class="me">Yixuan Xie</strong>, Heng Wang, Pengcheng Jiang, Tao Feng, Jiaxuan You, Jiaxin Huang, Shaowen Wang, and Jiawei Han</div>
+        <div class="meta">
+          <span class="venue">Preprint, Dec. 2026.</span>
+          <a href="https://arxiv.org/abs/2612.00577">arXiv</a>
+          <a href="https://github.com/GasolSun36/OPSE">Code</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="title">Ask to Distill: Learning to Synthesize Data for On-Policy Distillation</div>
+        <div class="authors">Jiashuo Sun, Hao Zhang, Xueqiang Xu, Heng Wang, <strong class="me">Yixuan Xie</strong>, Pengcheng Jiang, Zhenrui Yue, Jiajun Fan, Peiran Li, Ge Liu, Shaowen Wang, and Jiawei Han</div>
+        <div class="meta">
+          <span class="venue">Preprint, Nov. 2026.</span>
+          <a href="https://arxiv.org/abs/2610.27450">arXiv</a>
+          <a href="https://github.com/GasolSun36/Ask_to_Distill">Code</a>
+          <a href="https://huggingface.co/collections/gasolsun/ask-to-distill-model-and-data-collection">Hugging Face</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="title">Retrieval is Cheap, Show Me the Code: Executable Multi-Hop Reasoning for Retrieval-Augmented Generation</div>
+        <div class="authors">Jiashuo Sun†, Jimeng Shi†, <strong class="me">Yixuan Xie</strong>, Saizhuo Wang, Jash Rajesh Parekh, Pengcheng Jiang, Zhiyi Shi, Jiajun Fan, Qinglong Zheng, Peiran Li, Shaowen Wang, Ge Liu, and Jiawei Han</div>
+        <div class="meta">
+          <span class="venue">In submission to ICLR 2027.</span>
+          <a href="https://arxiv.org/abs/2605.12975">arXiv</a>
+          <a href="https://gasolsun36.github.io/PyRAG/">Project page</a>
+          <a href="https://github.com/GasolSun36/PyRAG">Code</a>
+        </div>
+      </li>
+
+      <li>
+        <div class="title">TaSR-RAG: Taxonomy-guided Structured Reasoning for Retrieval-Augmented Generation</div>
+        <div class="authors">Jiashuo Sun†, <strong class="me">Yixuan Xie†</strong>, Jimeng Shi, Shaowen Wang, and Jiawei Han</div>
+        <div class="meta">
+          <span class="venue">Preprint, Mar. 2026.</span>
+          <a href="https://arxiv.org/abs/2603.09341">arXiv</a>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
